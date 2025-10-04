@@ -1,9 +1,8 @@
 import { Component, inject } from '@angular/core';
-import { AuthService } from '../../services/auth.service';
-
+import { ListModuleComponent } from '../../components/list-module/list-module.component';
 import { AppLayoutComponent } from '../../layout/app-layout/app-layout.component';
 import { InfoRoleComponent } from '../../components/info-role/info-role.component';
-import { ListModuleComponent } from '../../components/list-module/list-module.component';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-dashboard',

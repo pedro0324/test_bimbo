@@ -1,10 +1,11 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { RoleGuard } from './services/roles.guard';
-import { DashboardComponent } from './dashboard/dashboard/dashboard.component';
-import { LoginComponent } from './login/auth-login.component';
+
+import { LoginComponent } from './pages/login/auth-login.component';
 import { AltaComponent } from './pages/alta/alta.component';
 import { DestacadosComponent } from './pages/destacados/destacados.component';
+import { DashboardComponent } from './pages/dashboard/dashboard.component';
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
