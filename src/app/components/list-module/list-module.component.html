@@ -1,0 +1,125 @@
+<div class="p-8 bg-base-200 min-h-screen">
+  <h1 class="text-4xl font-bold mb-8 text-primary">Usuarios Registrados</h1>
+
+  <div class="mb-6 form-control max-w-lg">
+    <label class="label">
+      <span class="label-text text-lg">Buscar Usuario</span>
+    </label>
+    <input
+      type="text"
+      placeholder="Filtrar por nombre, email o username..."
+      [value]="filterText()"
+      (input)="onFilterChange($event)"
+      class="input input-bordered input-primary w-full shadow-md"
+    />
+  </div>
+
+  <div class="overflow-x-auto bg-base-100 shadow-xl rounded-box">
+    <table class="table table-zebra w-full">
+      <thead>
+        <tr class="bg-base-300">
+          <th class="text-secondary font-extrabold text-sm">ID</th>
+          <th class="text-secondary font-extrabold text-sm">Nombre</th>
+          <th class="text-secondary font-extrabold text-sm">Usuario</th>
+          <th class="text-secondary font-extrabold text-sm">Email</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (user of filteredUsers(); track user.id) {
+        <!--  -->
+        @if(auth.hasRole("manager")) {
+        <tr class="hover:bg-base-200 cursor-pointer" (click)="onEditUser(user)">
+          <td class="font-bold">{{ user.id }}</td>
+          <td>{{ user.name }}</td>
+          <td>{{ user.username }}</td>
+          <td>{{ user.email }}</td>
+        </tr>
+        } @else {
+        <tr class="hover:bg-base-200">
+          <td class="font-bold">{{ user.id }}</td>
+          <td>{{ user.name }}</td>
+          <td>{{ user.username }}</td>
+          <td>{{ user.email }}</td>
+        </tr>
+        } } @empty {
+        <tr>
+          <td colspan="4" class="text-center py-10 text-lg text-gray-500">
+            <div role="alert" class="alert alert-warning max-w-md mx-auto">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="stroke-current shrink-0 h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+                />
+              </svg>
+              <span>No se encontraron datos que coincidan con el filtro.</span>
+            </div>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<dialog id="edit_user_modal" class="modal">
+  <div class="modal-box bg-base-100 max-w-2xl">
+    <h3 class="font-bold text-2xl text-primary">
+      Editar Usuario: {{ selectedUser()?.name }}
+    </h3>
+
+    <div class="py-4">
+      <app-form-user
+        #editForm
+        [userToEdit]="selectedUser()"
+        [isEditMode]="true"
+        class="w-full"
+      ></app-form-user>
+    </div>
+
+    <div class="modal-action">
+      <button
+        type="button"
+        class="btn btn-primary"
+        (click)="editForm.onSubmit()"
+      >
+        Guardar Cambios
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-error"
+        (click)="editForm.onDeleteUser()"
+      >
+        Eliminar
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-secondary"
+        (click)="editForm.onToggleFeatured()"
+      >
+        Destacar
+      </button>
+
+      <button
+        type="button"
+        class="btn"
+        onclick="document.getElementById('edit_user_modal').close()"
+      >
+        Cerrar
+      </button>
+    </div>
+  </div>
+
+  <form method="dialog" class="modal-backdrop">
+    <button>cerrar</button>
+  </form>
+</dialog>

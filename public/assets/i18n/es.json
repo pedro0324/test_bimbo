@@ -1,0 +1,11 @@
+{
+  "WELCOME": {
+    "TITLE": "¡Bienvenido al Portal!",
+    "PERMISSION_CREATE_USER": "Permiso de crear usuarios",
+    "ROLE_COORDINATOR": "Acceso concedido como Coordinador.",
+    "ROLE_MANAGER": "Acceso concedido como GERENTE.",
+    "MANAGER_PERMISSIONS_1": "Tienes permisos de borrar y actualizar usuarios.",
+    "MANAGER_PERMISSIONS_2": "Administrar Destacados.",
+    "ROLE_UNKNOWN": "Tu rol no ha sido identificado, pero estás dentro del sistema."
+  }
+}

@@ -1,0 +1,44 @@
+@import "tailwindcss";
+@plugin "daisyui";
+@plugin "daisyui/theme" {
+  name: "bimbo";
+  default: true;
+  color-scheme: light;
+
+  /* ROJO PRINCIPAL de Bimbo (#EE3124) */
+  --color-primary: oklch(55% 0.17 25.8);
+  --color-primary-content: oklch(98% 0.01 240); /* BLANCO */
+  --color-base-content: oklch(20% 0.05 240);
+
+  /* AZUL SECUNDARIO de Bimbo (#004D99) */
+  --color-secondary: oklch(35% 0.15 260);
+  --color-secondary-content: oklch(98% 0.01 240); /* BLANCO */
+
+  /* NEUTROS (Base) */
+  --color-base-100: oklch(100% 0 0); /* BLANCO PURO */
+  --color-base-200: oklch(95% 0.005 240); /* Gris/Blanco Muy Claro */
+  --color-base-300: oklch(90% 0.01 240); /* Gris Claro para Bordes */
+  --color-neutral: oklch(40% 0.01 240); /* Gris Oscuro para texto */
+
+  /* ACENTO (Usamos un azul más claro para acentos si es necesario) */
+  --color-accent: oklch(65% 0.15 240);
+  --color-accent-content: oklch(20% 0.05 240);
+
+  /* ESTADO (Dejamos los estándares o los ajustamos levemente) */
+  --color-info: oklch(60% 0.1 260);
+  --color-success: oklch(65% 0.2 135);
+  --color-warning: oklch(80% 0.18 80);
+  --color-error: oklch(55% 0.25 30);
+
+  /* ========================================= */
+  /* === RADIUS / SIZES (Mantienes tu config) === */
+  /* ========================================= */
+  --radius-selector: 1rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}

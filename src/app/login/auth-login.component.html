@@ -1,0 +1,65 @@
+<div class="flex items-center justify-center min-h-screen bg-base-200 p-4">
+  <div class="card w-full max-w-sm shadow-2xl bg-base-100">
+    <form
+      (submit)="$event.preventDefault(); onLogin()"
+      class="card-body space-y-4"
+    >
+      <h1 class="text-3xl font-extrabold text-center text-primary mb-4">
+        Acceso al Portal
+      </h1>
+
+      <div class="form-control">
+        <label class="label">
+          <span class="label-text">Usuario</span>
+        </label>
+        <input
+          type="text"
+          [value]="username()"
+          (input)="username.set($any($event.target).value)"
+          placeholder="Nombre de usuario"
+          class="input input-bordered input-primary w-full"
+          required
+        />
+      </div>
+
+      <div class="form-control">
+        <label class="label">
+          <span class="label-text">Contraseña</span>
+        </label>
+        <input
+          type="password"
+          [value]="password()"
+          (input)="password.set($any($event.target).value)"
+          placeholder="Contraseña"
+          class="input input-bordered input-primary w-full"
+          required
+        />
+      </div>
+
+      @if (error()) {
+      <div role="alert" class="alert alert-error text-center p-2 mt-2">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="stroke-current shrink-0 h-6 w-6"
+          fill="none"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
+          />
+        </svg>
+        <span class="text-sm font-semibold">{{ error() }}</span>
+      </div>
+      }
+
+      <div class="form-control mt-6">
+        <button type="submit" class="btn btn-primary btn-block shadow-md">
+          Ingresar
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,50 @@
+<div role="alert" class="alert alert-info shadow-lg max-w-2xl mx-auto my-2">
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
+    viewBox="0 0 24 24"
+    class="stroke-current shrink-0 w-6 h-6"
+  >
+    <path
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      stroke-width="2"
+      d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+    ></path>
+  </svg>
+  <div>
+    <h2 class="text-xl font-bold">{{ "WELCOME.TITLE" | translate }}</h2>
+
+    @if (auth.hasRole('coordinator')) {
+    <p class="text-sm">{{ "WELCOME.ROLE_COORDINATOR" | translate }}</p>
+    } @else if (auth.hasRole('manager')) {
+    <p class="text-sm">{{ "WELCOME.ROLE_MANAGER" | translate }}</p>
+    <p class="text-sm">{{ "WELCOME.MANAGER_PERMISSIONS_1" | translate }}</p>
+    <p class="text-sm">{{ "WELCOME.MANAGER_PERMISSIONS_2" | translate }}</p>
+    } @else {
+    <p class="text-sm">
+      {{ "WELCOME.ROLE_UNKNOWN" | translate }}
+    </p>
+    }
+
+    <p class="text-sm">{{ "WELCOME.PERMISSION_CREATE_USER" | translate }}</p>
+  </div>
+
+  <div class="flex space-x-2">
+    <button
+      (click)="changeLang('es')"
+      class="btn btn-sm btn-outline btn-secondary"
+      title="Cambiar a Español"
+    >
+      ES
+    </button>
+
+    <button
+      (click)="changeLang('en')"
+      class="btn btn-sm btn-outline btn-secondary"
+      title="Switch to English"
+    >
+      EN
+    </button>
+  </div>
+</div>

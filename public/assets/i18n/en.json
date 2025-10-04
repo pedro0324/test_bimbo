@@ -1,0 +1,11 @@
+{
+  "WELCOME": {
+    "TITLE": "Welcome to the Portal!",
+    "PERMISSION_CREATE_USER": "Permission to create users",
+    "ROLE_COORDINATOR": "Access granted as Coordinator.",
+    "ROLE_MANAGER": "Access granted as MANAGER.",
+    "MANAGER_PERMISSIONS_1": "You have permissions to delete and update users.",
+    "MANAGER_PERMISSIONS_2": "Manage Featured Users.",
+    "ROLE_UNKNOWN": "Your role has not been identified, but you are inside the system."
+  }
+}

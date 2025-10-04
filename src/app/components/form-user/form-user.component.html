@@ -1,0 +1,254 @@
+<div class="p-8 bg-base-200">
+  @if (!isEditMode) {
+  <h1 class="text-4xl font-extrabold mb-8 text-center text-primary">
+    Registro de Usuario
+  </h1>
+  }
+
+  <form
+    [formGroup]="myForm"
+    (ngSubmit)="onSubmit()"
+    class="max-w-4xl mx-auto card bg-base-100 shadow-2xl p-6 md:p-10"
+  >
+    <div
+      class="collapse collapse-arrow bg-base-100 border border-gray-300 mb-6"
+    >
+      <input type="checkbox" checked />
+      <div class="collapse-title text-xl font-medium text-secondary">
+        1. Información Personal
+      </div>
+      <div class="collapse-content space-y-4 pt-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <label class="form-control w-full">
+            <div class="label">
+              <span class="label-text"
+                >Nombre Completo <span class="text-error">*</span></span
+              >
+            </div>
+            <input
+              type="text"
+              formControlName="name"
+              placeholder="Ej: John Doe"
+              class="input input-bordered input-primary w-full"
+            />
+            @if(formUtils.isValidField(myForm, 'name')){
+            <div class="text-error text-sm mt-1">
+              {{ formUtils.getFieldError(myForm, "name") }}
+            </div>
+            }
+          </label>
+          <label class="form-control w-full">
+            <div class="label">
+              <span class="label-text"
+                >Username <span class="text-error">*</span></span
+              >
+            </div>
+            <input
+              type="text"
+              formControlName="username"
+              placeholder="Ej: Bret"
+              class="input input-bordered input-primary w-full"
+            />
+            @if(formUtils.isValidField(myForm, 'username')){
+            <div class="text-error text-sm mt-1">
+              {{ formUtils.getFieldError(myForm, "username") }}
+            </div>
+            }
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <label class="form-control w-full">
+            <div class="label">
+              <span class="label-text"
+                >Email <span class="text-error">*</span></span
+              >
+            </div>
+            <input
+              type="email"
+              formControlName="email"
+              placeholder="Ej: correo@dominio.com"
+              class="input input-bordered input-primary w-full"
+            />
+            @if(formUtils.isValidField(myForm, 'email')){
+            <div class="text-error text-sm mt-1">
+              {{ formUtils.getFieldError(myForm, "email") }}
+            </div>
+            }
+          </label>
+          <label class="form-control w-full">
+            <div class="label"><span class="label-text">Teléfono</span></div>
+            <input
+              type="text"
+              formControlName="phone"
+              class="input input-bordered input-primary w-full"
+            />
+            @if(formUtils.isValidField(myForm, 'phone')){
+            <div class="text-error text-sm mt-1">
+              {{ formUtils.getFieldError(myForm, "phone") }}
+            </div>
+            }
+          </label>
+          <label class="form-control w-full">
+            <div class="label"><span class="label-text">Website</span></div>
+            <input
+              type="text"
+              formControlName="website"
+              class="input input-bordered input-primary w-full"
+            />
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div
+      formGroupName="address"
+      class="collapse collapse-arrow bg-base-100 border border-gray-300 mb-6"
+    >
+      <input type="checkbox" />
+      <div class="collapse-title text-xl font-medium text-secondary">
+        2. Dirección
+      </div>
+      <div class="collapse-content space-y-4 pt-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <label class="form-control w-full">
+            <div class="label">
+              <span class="label-text"
+                >Calle <span class="text-error">*</span></span
+              >
+            </div>
+            <input
+              type="text"
+              formControlName="street"
+              class="input input-bordered input-primary w-full"
+            />
+          </label>
+          <label class="form-control w-full">
+            <div class="label"><span class="label-text">Suite</span></div>
+            <input
+              type="text"
+              formControlName="suite"
+              class="input input-bordered input-primary w-full"
+            />
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <label class="form-control w-full">
+            <div class="label">
+              <span class="label-text"
+                >Ciudad <span class="text-error">*</span></span
+              >
+            </div>
+            <input
+              type="text"
+              formControlName="city"
+              class="input input-bordered input-primary w-full"
+            />
+          </label>
+          <label class="form-control w-full">
+            <div class="label">
+              <span class="label-text">Código Postal</span>
+            </div>
+            <input
+              type="text"
+              formControlName="zipcode"
+              class="input input-bordered input-primary w-full"
+            />
+          </label>
+
+          <div formGroupName="geo" class="form-control">
+            <div class="label">
+              <span class="label-text">Coordenadas (Lat/Lng)</span>
+            </div>
+            <div class="flex space-x-2">
+              <input
+                type="text"
+                formControlName="lat"
+                placeholder="Latitud"
+                class="input input-bordered input-primary w-1/2"
+              />
+              <input
+                type="text"
+                formControlName="lng"
+                placeholder="Longitud"
+                class="input input-bordered input-primary w-1/2"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      formGroupName="company"
+      class="collapse collapse-arrow bg-base-100 border border-gray-300 mb-8"
+    >
+      <input type="checkbox" />
+      <div class="collapse-title text-xl font-medium text-secondary">
+        3. Información de Compañía
+      </div>
+      <div class="collapse-content space-y-4 pt-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <label class="form-control w-full">
+            <div class="label">
+              <span class="label-text"
+                >Nombre de la Compañía <span class="text-error">*</span></span
+              >
+            </div>
+            <input
+              type="text"
+              formControlName="name"
+              class="input input-bordered input-primary w-full"
+            />
+          </label>
+          <label class="form-control w-full">
+            <div class="label">
+              <span class="label-text">Catch Phrase</span>
+            </div>
+            <input
+              type="text"
+              formControlName="catchPhrase"
+              class="input input-bordered input-primary w-full"
+            />
+          </label>
+        </div>
+
+        <label class="form-control w-full">
+          <div class="label">
+            <span class="label-text">BS (Business Strategy)</span>
+          </div>
+          <input
+            type="text"
+            formControlName="bs"
+            class="input input-bordered input-primary w-full"
+          />
+        </label>
+      </div>
+    </div>
+
+    @if (!isEditMode) {
+    <button
+      type="submit"
+      [disabled]="myForm.invalid"
+      class="btn btn-primary btn-lg w-full"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-6 w-6"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+        />
+      </svg>
+      Dar de Alta Usuario
+    </button>
+    }
+  </form>
+</div>
