@@ -13,7 +13,9 @@
     ></path>
   </svg>
   <div>
-    <h2 class="text-xl font-bold">{{ "WELCOME.TITLE" | translate }}</h2>
+    <h2 class="text-xl font-bold">
+      {{ "WELCOME.TITLE" | translate }} {{ auth.currentUser()?.name }}
+    </h2>
 
     @if (auth.hasRole('coordinator')) {
     <p class="text-sm">{{ "WELCOME.ROLE_COORDINATOR" | translate }}</p>

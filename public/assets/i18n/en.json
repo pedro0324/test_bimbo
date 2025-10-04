@@ -1,6 +1,6 @@
 {
   "WELCOME": {
-    "TITLE": "Welcome to the Portal!",
+    "TITLE": "Welcome",
     "PERMISSION_CREATE_USER": "Permission to create users",
     "ROLE_COORDINATOR": "Access granted as Coordinator.",
     "ROLE_MANAGER": "Access granted as MANAGER.",
